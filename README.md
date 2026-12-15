@@ -1,5 +1,8 @@
 # 文案生成智能体 · RAG × 多平台分支 × 合规检测（脱敏复刻版）
 
+[![tests](https://github.com/hdjd1/coze-copywriting-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/hdjd1/coze-copywriting-agent/actions/workflows/tests.yml)
+[![license](https://img.shields.io/badge/license-MIT-16A34A?style=flat-square)](LICENSE)
+
 > 输入一条产品需求，自动产出**小红书 / 公众号**两个平台的口播/图文文案。
 >
 > 原始智能体基于 **Coze 工作流**（低代码平台）搭建，工作量在于流程编排与 Prompt 迭代，而非手写代码。
@@ -52,14 +55,17 @@ coze-copywriting-agent/
 │   ├─ system.md               # 角色设定与通用约束
 │   ├─ xiaohongshu.md          # 小红书平台模板
 │   └─ wechat.md               # 公众号平台模板
-├─ docs/knowledge-base.md      # RAG 知识库：清洗、分块、召回与局限
+├─ docs/
+│   ├─ knowledge-base.md       # RAG 知识库：清洗、分块、召回与局限
+│   └─ prompt-iteration.md     # Prompt 迭代记录：4 轮 badcase → 改动 → 验证
 ├─ scripts/sensitive_check.py  # 敏感词 / 极限词检测脚本（可本地运行）
 ├─ data/
 │   ├─ wordlist.example.txt    # 示例词表（通用极限词，非完整合规词库）
 │   └─ samples/
 │       ├─ briefs.json         # 虚构产品需求样例
 │       └─ expected_outputs.md # 对应产出示例（示意结构与语气）
-└─ tests/test_sensitive_check.py
+├─ tests/test_sensitive_check.py
+└─ .github/workflows/tests.yml # CI：自动跑合规检测脚本与单元测试
 ```
 
 ## 本地运行
